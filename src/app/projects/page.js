@@ -36,7 +36,7 @@ const FeaturedProject = ({ project, index }) => {
         {/* Project Image */}
         <div className="relative overflow-hidden rounded-2xl group-hover:scale-[1.02] transition-transform duration-500">
           <FramerImage
-            src={project.img}
+            src={project.image}
             alt={project.title}
             width={600}
             height={400}
@@ -44,7 +44,14 @@ const FeaturedProject = ({ project, index }) => {
             whileHover={{ scale: 1.05 }}
             transition={{ duration: 0.3 }}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+          
+          {/* Achievement Badge Overlay */}
+          {project.achievement && (
+            <div className="absolute top-4 left-4 bg-green-500/90 text-white px-3 py-1 rounded-full text-xs font-bold">
+              🏆 {project.achievement}
+            </div>
+          )}
         </div>
 
         {/* Project Details */}
@@ -73,14 +80,16 @@ const FeaturedProject = ({ project, index }) => {
 
           {/* Action Buttons */}
           <div className="flex space-x-4">
-            <Link
-              href={project.link}
-              target="_blank"
-              className="group flex items-center space-x-2 bg-primary hover:bg-primary/90 dark:bg-primaryDark dark:hover:bg-primaryDark/90 text-white dark:text-gray-900 px-6 py-3 rounded-full font-semibold transition-all duration-300 hover:scale-105 hover:shadow-lg"
-            >
-              <span>View Live</span>
-              <ExternalLinkIcon className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />
-            </Link>
+            {project.link !== "#" && (
+              <Link
+                href={project.link}
+                target="_blank"
+                className="group flex items-center space-x-2 bg-primary hover:bg-primary/90 dark:bg-primaryDark dark:hover:bg-primaryDark/90 text-white dark:text-gray-900 px-6 py-3 rounded-full font-semibold transition-all duration-300 hover:scale-105 hover:shadow-lg"
+              >
+                <span>View Live</span>
+                <ExternalLinkIcon className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />
+              </Link>
+            )}
             <Link
               href={project.github}
               target="_blank"
@@ -107,25 +116,34 @@ const RegularProject = ({ project, index }) => {
       whileHover={{ y: -5 }}
     >
       {/* Project Image */}
-      <div className="relative overflow-hidden">
+      <div className="relative overflow-hidden h-48">
         <FramerImage
-          src={project.img}
+          src={project.image}
           alt={project.title}
           width={400}
           height={250}
-          className="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500"
+          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
         
+        {/* Achievement Badge */}
+        {project.achievement && (
+          <div className="absolute top-3 left-3 bg-green-500/90 text-white px-2 py-1 rounded-md text-xs font-bold">
+            ✨ {project.achievement}
+          </div>
+        )}
+        
         {/* Overlay buttons */}
         <div className="absolute inset-0 flex items-center justify-center space-x-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-          <Link
-            href={project.link}
-            target="_blank"
-            className="bg-white/90 hover:bg-white text-gray-900 p-3 rounded-full shadow-lg hover:scale-110 transition-all duration-300"
-          >
-            <ExternalLinkIcon className="w-5 h-5" />
-          </Link>
+          {project.link !== "#" && (
+            <Link
+              href={project.link}
+              target="_blank"
+              className="bg-white/90 hover:bg-white text-gray-900 p-3 rounded-full shadow-lg hover:scale-110 transition-all duration-300"
+            >
+              <ExternalLinkIcon className="w-5 h-5" />
+            </Link>
+          )}
           <Link
             href={project.github}
             target="_blank"
@@ -157,13 +175,19 @@ const RegularProject = ({ project, index }) => {
         )}
 
         <div className="flex items-center justify-between">
-          <Link
-            href={project.link}
-            target="_blank"
-            className="text-primary dark:text-primaryDark font-semibold hover:underline"
-          >
-            View Project
-          </Link>
+          {project.link !== "#" ? (
+            <Link
+              href={project.link}
+              target="_blank"
+              className="text-primary dark:text-primaryDark font-semibold hover:underline"
+            >
+              View Project
+            </Link>
+          ) : (
+            <span className="text-gray-400 dark:text-gray-500 font-medium">
+              In Development
+            </span>
+          )}
           <div className="flex space-x-2">
             <Link
               href={project.github}
@@ -180,59 +204,65 @@ const RegularProject = ({ project, index }) => {
 };
 
 const Projects = () => {
+  // Featured projects from your resume with real images
   const featuredProjects = [
     {
-      type: "Featured Project",
-      title: "React Portfolio Website",
-      summary: "A feature-rich portfolio website using React JS, Framer-motion, and Styled-components. It has smooth page transitions, cool background effects, unique design and it is mobile responsive.",
-      img: "/images/projects/portfolio.jpg",
-      link: "https://devdreaming.com",
-      github: "https://github.com/routjig09",
-      technologies: ["React", "Framer Motion", "Styled Components", "JavaScript"]
+      type: "Participant",
+      title: "Finance Tracker Website",
+      summary: "React.js + Node.js application to manage income and expenses with real-time updates. Built during PRASUNETHON Hackathon with a clean, responsive UI design.",
+      image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", // Finance/Money management
+      link: "https://github.com/routjig09/finance-tracker",
+      github: "https://github.com/routjig09/finance-tracker",
+      technologies: ["React.js", "Node.js", "MySQL", "Chart.js", "Responsive Design"],
+
     },
     {
-      type: "Featured Project",
-      title: "Fashion Studio Website",
-      summary: "A professional website built with Next.js and Tailwind CSS. Features smooth animations, responsive design, and modern UI components for enhanced user experience.",
-      img: "/images/projects/fashion-studio-website.jpg",
-      link: "https://devdreaming.com",
-      github: "https://github.com/routjig09",
-      technologies: ["Next.js", "Tailwind CSS", "TypeScript", "Framer Motion"]
+      type: "AI/ML Project",
+      title: "Face Detection Attendance System",
+      summary: "AI-driven attendance system using Python and OpenCV. Reduced manual processing time by 80% with automated face recognition technology and real-time tracking.",
+      image: "https://images.unsplash.com/photo-1555255707-c07966088b7b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", // AI/Face recognition
+      link: "#",
+      github: "https://github.com/routjig09/face-detection-attendance",
+      technologies: ["Python", "OpenCV", "Face Recognition", "Machine Learning", "SQLite"],
+      achievement: "80% Efficiency Boost"
     }
   ];
 
+  // Regular projects from your resume with real images
   const regularProjects = [
     {
-      type: "Website",
-      title: "Crypto Screener Application",
-      img: "/images/projects/crypto-screener-cover-image.jpg",
-      link: "https://devdreaming.com",
-      github: "https://github.com/routjig09",
-      technologies: ["React", "API", "CSS"]
+      type: "Full-Stack Project",
+      title: "Employee-Manager Feedback System",
+      image: "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80", // Team/Business meeting
+      link: "#",
+      github: "https://github.com/routjig09/feedback-system",
+      technologies: ["React.js", "Python", "MySQL", "Flask", "JWT Auth"],
+      achievement: "Role-based dashboards"
     },
     {
-      type: "Website",
-      title: "React Portfolio Website",
-      img: "/images/projects/portfolio.jpg",
-      link: "https://devdreaming.com",
+      type: "Internship Project",
+      title: "AICTE Plasmid Portal Enhancement",
+      image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80", // Analytics/Dashboard
+      link: "#",
       github: "https://github.com/routjig09",
-      technologies: ["React", "CSS", "JavaScript"]
+      technologies: ["Java", "MySQL", "UI/UX Design", "Form Validation"],
+      achievement: "40% Usability Boost"
     },
     {
       type: "Web App",
-      title: "DevDreaming",
-      img: "/images/projects/devdreaming.jpg",
-      link: "https://devdreaming.com",
-      github: "https://github.com/routjig09",
-      technologies: ["Next.js", "MongoDB", "Node.js"]
+      title: "Portfolio Website",
+      image: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80", // Portfolio/Design
+      link: "https://jingyasa-portfolio.vercel.app",
+      github: "https://github.com/routjig09/portfolio-nextjs",
+      technologies: ["Next.js", "Tailwind CSS", "Framer Motion", "React.js"]
     },
     {
-      type: "Website",
-      title: "Jingyasa's Blog",
-      img: "/images/projects/blog.jpg",
-      link: "https://devdreaming.com",
+      type: "Internship Project",
+      title: "Accenture Virtual Project",
+      image: "https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80", // Business/Corporate
+      link: "#",
       github: "https://github.com/routjig09",
-      technologies: ["Next.js", "Markdown", "CSS"]
+      technologies: ["JavaScript", "React.js", "Responsive Design", "REST APIs"]
     }
   ];
 
@@ -242,7 +272,7 @@ const Projects = () => {
         {/* Header */}
         <div className="text-center mb-20">
           <AnimatedText
-            text="Imagination Trumps Knowledge!"
+            text="My Project Journey!"
             className="mb-8 lg:!text-7xl sm:!text-6xl xs:!text-4xl"
           />
           <motion.p
@@ -252,7 +282,7 @@ const Projects = () => {
             transition={{ duration: 0.8, delay: 0.3 }}
             viewport={{ once: true }}
           >
-            A collection of projects that showcase my passion for creating innovative web solutions
+            From hackathon wins to AI innovations - explore my technical journey through hands-on projects
           </motion.p>
         </div>
 
@@ -282,6 +312,34 @@ const Projects = () => {
           </div>
         </div>
 
+        {/* Stats Section */}
+        <motion.div
+          className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16"
+          initial={{ opacity: 0, y: 50 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true }}
+        >
+          {[
+            { number: "6+", label: "Projects Completed" },
+            { number: "80%", label: "Efficiency Improvement" },
+            { number: "40%", label: "UI Enhancement" },
+            { number: "2+", label: "Years Experience" }
+          ].map((stat, index) => (
+            <div
+              key={stat.label}
+              className="text-center p-6 bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-100 dark:border-gray-700"
+            >
+              <div className="text-3xl font-bold text-primary dark:text-primaryDark mb-2">
+                {stat.number}
+              </div>
+              <div className="text-gray-600 dark:text-gray-400 font-medium text-sm">
+                {stat.label}
+              </div>
+            </div>
+          ))}
+        </motion.div>
+
         {/* Call to Action */}
         <motion.div
           className="text-center py-16 px-8 bg-gradient-to-r from-primary/10 to-purple-500/10 dark:from-primaryDark/10 dark:to-cyan-400/10 rounded-3xl border border-primary/20 dark:border-primaryDark/20"
@@ -297,7 +355,7 @@ const Projects = () => {
             Have a project in mind? I'd love to help bring your ideas to life.
           </p>
           <Link
-            href="/contact"
+            href="mailto:routjig09@gmail.com"
             className="inline-flex items-center space-x-2 bg-primary hover:bg-primary/90 dark:bg-primaryDark dark:hover:bg-primaryDark/90 text-white dark:text-gray-900 px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300 hover:scale-105 hover:shadow-lg"
           >
             <span>Get In Touch</span>

@@ -8,6 +8,7 @@ import { motion } from "framer-motion";
 import Skills from "../../components/Skills";
 import Experience from "../../components/Experience";
 import Education from "../../components/Education";
+import Link from "next/link";
 
 const AnimatedNumbers = ({ value }) => {
   const ref = useRef(null);
@@ -32,126 +33,331 @@ const AnimatedNumbers = ({ value }) => {
   return <span ref={ref}></span>;
 };
 
-const StatCard = ({ value, label, index }) => (
-  <motion.div 
-    className="flex flex-col items-center justify-center p-6 bg-gray-100/70 dark:bg-gray-800/70 rounded-2xl border border-gray-200 dark:border-gray-700 backdrop-blur-sm hover:shadow-xl transition-all duration-300 hover:scale-105 hover:border-primary dark:hover:border-primaryDark"
-    initial={{ opacity: 0, y: 50 }}
+const FloatingCard = ({ children, delay = 0 }) => (
+  <motion.div
+    initial={{ opacity: 0, y: 30 }}
     whileInView={{ opacity: 1, y: 0 }}
-    transition={{ duration: 0.6, delay: index * 0.1 }}
+    transition={{ duration: 0.6, delay }}
     viewport={{ once: true }}
+    whileHover={{ y: -2, transition: { duration: 0.2 } }}
+    className="relative group"
   >
-    <span className="inline-block text-6xl font-bold text-primary dark:text-primaryDark mb-2 lg:text-5xl md:text-4xl sm:text-3xl">
-      <AnimatedNumbers value={value} />+
-    </span>
-    <h2 className="text-lg font-semibold text-gray-700 dark:text-gray-300 text-center md:text-base sm:text-sm">
-      {label}
-    </h2>
+    {children}
   </motion.div>
 );
 
 const About = () => {
-  const [isMobile, setIsMobile] = useState(false);
+  const [activeTab, setActiveTab] = useState('journey');
+  
+  const stats = [
+    { number: 10, label: "Projects", icon: "🚀" },
+    { number: 2, label: "Years", icon: "⏱️" },
+    { number: 15, label: "Skills", icon: "🛠️" },
+    { number: 100, label: "Clients", icon: "👥" }
+  ];
 
-  useEffect(() => {
-    const checkScreenSize = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
+  const journey = [
+    {
+      year: "2024",
+      title: "Full-Stack Developer",
+      description: "Building scalable web applications with modern technologies",
+      achievements: ["React.js", "Node.js", "AI/ML Projects"]
+    },
+    {
+      year: "2023", 
+      title: "Hackathon Winner",
+      description: "Won PRASUNETHON with Finance Tracker application",
+      achievements: ["Team Leadership", "Full-Stack Development", "UI/UX Design"]
+    },
+    {
+      year: "2021",
+      title: "Started Journey",
+      description: "Beginning Computer Science studies and web development",
+      achievements: ["HTML/CSS", "JavaScript", "Problem Solving"]
+    }
+  ];
 
-    checkScreenSize();
-    window.addEventListener('resize', checkScreenSize);
-    
-    return () => window.removeEventListener('resize', checkScreenSize);
-  }, []);
+  const values = [
+    {
+      icon: "💡",
+      title: "Innovation",
+      description: "Always seeking creative solutions and staying updated with latest technologies"
+    },
+    {
+      icon: "🎯", 
+      title: "Quality",
+      description: "Commitment to delivering high-quality, well-tested, and maintainable code"
+    },
+    {
+      icon: "🤝",
+      title: "Collaboration", 
+      description: "Believing in the power of teamwork and effective communication"
+    },
+    {
+      icon: "📚",
+      title: "Growth",
+      description: "Continuous learning and adapting to new challenges and technologies"
+    }
+  ];
 
   return (
-    <main className="flex w-full flex-col items-center justify-center min-h-screen bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100">
+    <main className="w-full min-h-screen bg-gray-50 dark:bg-gray-900">
       <Layout className="pt-16 pb-16">
-        <AnimatedText
-          text="Passion Fuels Purpose!"
-          className="mb-16 lg:!text-7xl sm:!text-6xl xs:!text-4xl sm:mb-8"
-        />
-
-        <div className={`grid w-full gap-16 ${isMobile ? 'grid-cols-1' : 'grid-cols-8'} sm:gap-8 mb-32 md:mb-24 sm:mb-16`}>
+        
+        {/* Hero Section - Fixed gradients */}
+        <div className="relative overflow-hidden rounded-3xl bg-white dark:bg-gray-800 p-8 lg:p-12 mb-20 border border-gray-200 dark:border-gray-700 shadow-xl">
+          {/* Subtle background pattern */}
+          <div className="absolute inset-0 opacity-5 dark:opacity-10">
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(182,62,150,0.3),transparent_50%)]"></div>
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,rgba(88,230,217,0.2),transparent_50%)]"></div>
+          </div>
           
-          {/* Biography Section */}
-          <motion.div 
-            className={`${isMobile ? 'order-2' : 'col-span-3'} flex flex-col items-start justify-start xl:col-span-4 md:order-2 md:col-span-8`}
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-          >
-            <h2 className="mb-6 text-2xl font-bold uppercase text-primary dark:text-primaryDark border-b-2 border-primary dark:border-primaryDark pb-2 lg:text-xl md:text-lg">
-              Biography
-            </h2>
+          <div className="relative z-10 grid lg:grid-cols-2 gap-12 items-center">
             
-            <div className="space-y-6 text-base leading-relaxed md:text-sm">
-              <p className="font-medium">
-                Hi, I'm <strong className="text-primary dark:text-primaryDark">Jingyasa Priyadarsini Rout</strong>, a passionate web developer and UI/UX designer with a drive for creating beautiful, functional, and user-centered digital experiences. With experience in modern web technologies, I am always looking for new and innovative ways to bring my clients' visions to life.
-              </p>
+            {/* Image Section */}
+            <FloatingCard>
+              <div className="relative group">
+                <div className="absolute -inset-2 bg-primary/10 dark:bg-primaryDark/10 rounded-3xl blur-lg opacity-50 group-hover:opacity-70 transition-opacity duration-500"></div>
+                <div className="relative bg-gray-50 dark:bg-gray-700 p-6 rounded-3xl border border-gray-200 dark:border-gray-600">
+                  <Image
+                    src="/Pixar.png"
+                    alt="Jingyasa Rout"
+                    width={400}
+                    height={400}
+                    className="w-full h-auto rounded-2xl object-cover"
+                    priority
+                  />
+                  <div className="absolute -bottom-2 -right-2 bg-primary dark:bg-primaryDark text-white dark:text-gray-900 rounded-full p-2 shadow-lg">
+                    <span className="text-lg">👨‍💻</span>
+                  </div>
+                </div>
+              </div>
+            </FloatingCard>
 
-              <p className="font-medium">
-                I believe that design is about more than just making things look pretty – it's about <strong className="text-primary dark:text-primaryDark">solving problems</strong> and creating intuitive, enjoyable experiences for users. Whether I'm working on a website, mobile app, or other digital product, I bring my commitment to design excellence and user-centered thinking to every project I work on.
-              </p>
+            {/* Text Section */}
+            <FloatingCard delay={0.2}>
+              <div className="space-y-6">
+                <div>
+                  <motion.h1 
+                    className="text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-4"
+                    initial={{ opacity: 0, x: 30 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.8 }}
+                    viewport={{ once: true }}
+                  >
+                    Hi, I'm <span className="text-primary dark:text-primaryDark">Jingyasa!</span>
+                  </motion.h1>
+                  <motion.p 
+                    className="text-xl text-gray-600 dark:text-gray-300 font-medium mb-6"
+                    initial={{ opacity: 0, x: 30 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.8, delay: 0.1 }}
+                    viewport={{ once: true }}
+                  >
+                    Full-Stack Developer & UI/UX Designer
+                  </motion.p>
+                </div>
 
-              <p className="font-medium">
-                I look forward to the opportunity to bring my skills and passion to your next project. Let's <strong className="text-primary dark:text-primaryDark">create something amazing together!</strong>
-              </p>
-            </div>
-          </motion.div>
+                <motion.p 
+                  className="text-base text-gray-700 dark:text-gray-300 leading-relaxed"
+                  initial={{ opacity: 0, x: 30 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.8, delay: 0.2 }}
+                  viewport={{ once: true }}
+                >
+                  Passionate about creating innovative web applications that solve real-world problems. 
+                  I specialize in React.js, Node.js, and modern web technologies, always striving to 
+                  deliver exceptional user experiences.
+                </motion.p>
 
-          {/* Profile Image */}
-          <motion.div 
-            className={`${isMobile ? 'order-1' : 'col-span-3'} relative h-max rounded-2xl border-2 border-solid border-gray-300 dark:border-gray-600 bg-gray-100 dark:bg-gray-800 p-8 xl:col-span-4 md:order-1 md:col-span-8 shadow-2xl hover:shadow-3xl transition-all duration-300`}
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-          >
-            <div className="absolute top-0 -right-3 -z-10 w-[102%] h-[103%] rounded-[2rem] bg-gradient-to-br from-primary to-primaryDark opacity-20 dark:opacity-30" />
-            <div className="absolute top-0 -right-3 -z-10 w-[102%] h-[103%] rounded-[2rem] bg-gray-900 dark:bg-gray-100" />
-            <Image
-              src="/images/profile/developer-pic-2.jpg"
-              alt="Jingyasa Rout"
-              className="w-full h-auto rounded-2xl filter hover:grayscale-0 transition-all duration-300"
-              priority
-              width={500}
-              height={500}
-            />
-          </motion.div>
-
-          {/* Statistics */}
-          <div className={`${isMobile ? 'order-3' : 'col-span-2'} flex flex-col justify-between space-y-8 xl:col-span-8 xl:flex-row xl:space-y-0 xl:space-x-8 md:order-3`}>
-            <StatCard value={10} label="Projects Completed" index={0} />
-            <StatCard value={2} label="Years of Experience" index={1} />
-            <StatCard value={15} label="Technologies Mastered" index={2} />
+                <motion.div 
+                  className="flex flex-wrap gap-4 pt-4"
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.8, delay: 0.3 }}
+                  viewport={{ once: true }}
+                >
+                  <Link
+                    href="mailto:routjig09@gmail.com"
+                    className="group bg-primary hover:bg-primary/90 dark:bg-primaryDark dark:hover:bg-primaryDark/90 text-white dark:text-gray-900 px-6 py-3 rounded-xl font-semibold transition-all duration-300 hover:scale-105 shadow-lg"
+                  >
+                    Let's Connect 
+                    <span className="ml-2 group-hover:translate-x-1 transition-transform duration-300 inline-block">→</span>
+                  </Link>
+                  <Link
+                    href="/jingyasa_resume.pdf"
+                    target="_blank"
+                    className="border-2 border-gray-300 dark:border-gray-600 hover:border-primary dark:hover:border-primaryDark text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-primaryDark px-6 py-3 rounded-xl font-semibold transition-all duration-300 hover:scale-105"
+                  >
+                    Download Resume
+                  </Link>
+                </motion.div>
+              </div>
+            </FloatingCard>
           </div>
         </div>
 
-        {/* Skills Section */}
-        <Skills />
+        {/* Stats Section - Fixed colors */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
+          {stats.map((stat, index) => (
+            <FloatingCard key={stat.label} delay={index * 0.1}>
+              <div className="relative overflow-hidden rounded-2xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 p-6 shadow-lg hover:shadow-xl transition-all duration-300 hover:border-primary/50 dark:hover:border-primaryDark/50">
+                <div className="absolute top-0 right-0 text-4xl opacity-10 dark:opacity-20">
+                  {stat.icon}
+                </div>
+                <div className="relative z-10">
+                  <div className="text-3xl font-bold mb-2 text-primary dark:text-primaryDark">
+                    <AnimatedNumbers value={stat.number} />+
+                  </div>
+                  <div className="text-gray-600 dark:text-gray-400 font-medium">
+                    {stat.label}
+                  </div>
+                </div>
+              </div>
+            </FloatingCard>
+          ))}
+        </div>
 
-        {/* Experience Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          viewport={{ once: true }}
-          className="mt-32 lg:mt-24 md:mt-16"
-        >
-          <Experience />
-        </motion.div>
+        {/* Tab Navigation - Better dark mode */}
+        <div className="flex justify-center mb-12">
+          <div className="bg-white dark:bg-gray-800 rounded-2xl p-2 shadow-lg border border-gray-200 dark:border-gray-700">
+            {['journey', 'values', 'skills'].map((tab) => (
+              <button
+                key={tab}
+                onClick={() => setActiveTab(tab)}
+                className={`px-6 py-3 rounded-xl font-semibold transition-all duration-300 capitalize ${
+                  activeTab === tab
+                    ? 'bg-primary text-white dark:bg-primaryDark dark:text-gray-900 shadow-md'
+                    : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700'
+                }`}
+              >
+                {tab}
+              </button>
+            ))}
+          </div>
+        </div>
 
-        {/* Education Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          viewport={{ once: true }}
-          className="mt-32 lg:mt-24 md:mt-16"
-        >
-          <Education />
-        </motion.div>
+        {/* Tab Content */}
+        <div className="mb-20">
+          {activeTab === 'journey' && (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              className="space-y-8"
+            >
+              <h2 className="text-4xl font-bold text-center text-gray-900 dark:text-white mb-12">
+                My Journey
+              </h2>
+              <div className="grid lg:grid-cols-3 gap-8">
+                {journey.map((item, index) => (
+                  <FloatingCard key={item.year} delay={index * 0.1}>
+                    <div className="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 hover:border-primary/30 dark:hover:border-primaryDark/30 transition-all duration-300 h-full">
+                      <div className="text-primary dark:text-primaryDark text-xl font-bold mb-2">
+                        {item.year}
+                      </div>
+                      <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+                        {item.title}
+                      </h3>
+                      <p className="text-gray-600 dark:text-gray-400 mb-4 text-sm">
+                        {item.description}
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        {item.achievements.map((achievement) => (
+                          <span
+                            key={achievement}
+                            className="bg-primary/10 dark:bg-primaryDark/10 text-primary dark:text-primaryDark px-2 py-1 rounded-md text-xs font-medium border border-primary/20 dark:border-primaryDark/20"
+                          >
+                            {achievement}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </FloatingCard>
+                ))}
+              </div>
+            </motion.div>
+          )}
+
+          {activeTab === 'values' && (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+            >
+              <h2 className="text-4xl font-bold text-center text-gray-900 dark:text-white mb-12">
+                My Values
+              </h2>
+              <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                {values.map((value, index) => (
+                  <FloatingCard key={value.title} delay={index * 0.1}>
+                    <div className="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg border border-gray-200 dark:border-gray-700 hover:border-primary/30 dark:hover:border-primaryDark/30 transition-all duration-300 text-center h-full">
+                      <div className="text-3xl mb-4">{value.icon}</div>
+                      <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-3">
+                        {value.title}
+                      </h3>
+                      <p className="text-gray-600 dark:text-gray-400 text-sm">
+                        {value.description}
+                      </p>
+                    </div>
+                  </FloatingCard>
+                ))}
+              </div>
+            </motion.div>
+          )}
+
+          {activeTab === 'skills' && (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+            >
+              <Skills />
+            </motion.div>
+          )}
+        </div>
+
+        {/* Experience & Education */}
+        <div className="space-y-20">
+          <FloatingCard>
+            <div className="bg-white dark:bg-gray-800 rounded-3xl p-8 shadow-lg border border-gray-200 dark:border-gray-700">
+              <Experience />
+            </div>
+          </FloatingCard>
+          
+          <FloatingCard delay={0.2}>
+            <div className="bg-white dark:bg-gray-800 rounded-3xl p-8 shadow-lg border border-gray-200 dark:border-gray-700">
+              <Education />
+            </div>
+          </FloatingCard>
+        </div>
+
+        {/* Call to Action - Subtle design */}
+        <FloatingCard delay={0.4}>
+          <div className="text-center py-16 px-8 bg-white dark:bg-gray-800 rounded-3xl border border-gray-200 dark:border-gray-700 shadow-lg mt-20">
+            <h3 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">
+              Ready to Work Together?
+            </h3>
+            <p className="text-lg text-gray-600 dark:text-gray-400 mb-8 max-w-2xl mx-auto">
+              I'm always excited to take on new challenges and collaborate on innovative projects. 
+              Let's create something amazing together!
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Link
+                href="mailto:routjig09@gmail.com"
+                className="bg-primary hover:bg-primary/90 dark:bg-primaryDark dark:hover:bg-primaryDark/90 text-white dark:text-gray-900 px-8 py-3 rounded-xl font-semibold transition-all duration-300 hover:scale-105 shadow-lg"
+              >
+                Start a Project
+              </Link>
+              <Link
+                href="/projects"
+                className="border-2 border-gray-300 dark:border-gray-600 hover:border-primary dark:hover:border-primaryDark text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-primaryDark px-8 py-3 rounded-xl font-semibold transition-all duration-300 hover:scale-105"
+              >
+                View My Work
+              </Link>
+            </div>
+          </div>
+        </FloatingCard>
       </Layout>
     </main>
   );
