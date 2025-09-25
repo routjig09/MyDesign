@@ -1,4 +1,4 @@
-@import "tailwindcss";
+/* @import "tailwindcss";
 
 :root {
   --background: #ffffff;
@@ -23,4 +23,119 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+} */
+
+
+
+@import "tailwindcss";
+/* 
+@layer base {
+  :root {
+    --font-mont: 'Montserrat', sans-serif;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .font-mont {
+    font-family: var(--font-mont), sans-serif;
+  }
+  
+  .text-primary { color: #B63E96; }
+  .text-primaryDark { color: #58E6D9; }
+  .bg-primary { background-color: #B63E96; }
+  .bg-primaryDark { background-color: #58E6D9; }
+  .border-primary { border-color: #B63E96; }
+  .border-primaryDark { border-color: #58E6D9; }
+  
+  .animate-spin-slow {
+    animation: spin 8s linear infinite;
+  }
+  
+  .bg-circularLight {
+    background-image: repeating-radial-gradient(rgba(0,0,0,0.4) 2px,#f5f5f5 5px,#f5f5f5 100px);
+  }
+  
+  .bg-circularDark {
+    background-image: repeating-radial-gradient(rgba(255,255,255,0.5) 2px,#1b1b1b 8px,#1b1b1b 100px);
+  }
+} */
+
+
+
+@layer base {
+  :root {
+    --font-mont: 'Montserrat', sans-serif;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  /* Add to existing utilities */
+  .bg-gradient-radial {
+    background: radial-gradient(circle at center, var(--tw-gradient-stops));
+  }
+  
+  .animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+  
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+}
+@layer utilities {
+  .font-mont {
+    font-family: var(--font-mont), sans-serif;
+  }
+  
+  .text-primary { color: #B63E96; }
+  .text-primaryDark { color: #58E6D9; }
+  .bg-primary { background-color: #B63E96; }
+  .bg-primaryDark { background-color: #58E6D9; }
+  .border-primary { border-color: #B63E96; }
+  .border-primaryDark { border-color: #58E6D9; }
+  
+  .animate-spin-slow {
+    animation: spin 8s linear infinite;
+  }
+  
+  /* Light mode circular backgrounds */
+  .bg-circularLight {
+    background: radial-gradient(
+      circle at center,
+      rgba(182, 62, 150, 0.1) 0%,
+      rgba(182, 62, 150, 0.05) 25%,
+      rgba(182, 62, 150, 0.02) 50%,
+      rgba(0,0,0,0.05) 75%,
+      rgba(0,0,0,0.1) 100%
+    ), #f9fafb;
+  }
+  
+  /* Dark mode circular backgrounds */
+  .bg-circularDark {
+    background: radial-gradient(
+      circle at center,
+      rgba(88, 230, 217, 0.1) 0%,
+      rgba(88, 230, 217, 0.05) 25%,
+      rgba(88, 230, 217, 0.02) 50%,
+      rgba(255,255,255,0.05) 75%,
+      rgba(255,255,255,0.1) 100%
+    ), #111827;
+  }
+
+
+
+  
 }
