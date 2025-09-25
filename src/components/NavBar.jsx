@@ -169,7 +169,7 @@ const NavBar = () => {
               <LinkedInIcon />
             </motion.a>
 
-            <motion.button
+            {/* <motion.button
               onClick={() => setMode(mode === "light" ? "dark" : "light")}
               className={`ml-3 flex items-center justify-center rounded-full p-2 w-8 h-8 transition-all duration-300 ${
                 mode === "light" ? "bg-gray-900 text-gray-100 hover:bg-gray-800" : "bg-gray-100 text-gray-900 hover:bg-gray-200"
@@ -182,26 +182,20 @@ const NavBar = () => {
                 <SunIcon className="fill-gray-900 w-4 h-4" /> : 
                 <MoonIcon className="fill-gray-100 w-4 h-4" />
               }
-            </motion.button>
+            </motion.button> */}
           </nav>
         ) : (
           // Mobile Theme Toggle
-          <motion.button
-            onClick={() => setMode(mode === "light" ? "dark" : "light")}
-            className={`flex items-center justify-center rounded-2xl p-2 w-10 h-10 shadow-lg border transition-all duration-300 ${
-              mode === "light" 
-                ? "bg-gray-900 text-gray-100 border-gray-800 hover:bg-gray-800" 
-                : "bg-gray-100 text-gray-900 border-gray-200 hover:bg-gray-200"
-            }`}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            aria-label="Toggle theme"
-          >
-            {mode === "dark" ? 
-              <SunIcon className="fill-gray-900 w-5 h-5" /> : 
-              <MoonIcon className="fill-gray-100 w-5 h-5" />
-            }
-          </motion.button>
+          <motion.a
+              href="https://github.com/routjig09"
+              target={"_blank"}
+              className="w-6 mx-3"
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.9 }}
+              aria-label="GitHub"
+            >
+              <GithubIcon />
+            </motion.a>
         )}
       </header>
 
