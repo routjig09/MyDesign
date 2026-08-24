@@ -533,12 +533,12 @@ const NavBar = () => {
           // Desktop Social Icons & Theme Toggle
           <nav className="flex items-center justify-center flex-wrap">
             <motion.a
-              href="https://twitter.com"
+              href="https://x.com/JigyanshaRout"
               target={"_blank"}
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.9 }}
               className="w-6 mr-3"
-              aria-label="Twitter"
+              aria-label="X"
             >
               <TwitterIcon />
             </motion.a>
@@ -553,7 +553,7 @@ const NavBar = () => {
               <GithubIcon />
             </motion.a>
             <motion.a
-              href="https://linkedin.com/in/jingyasha-rout"
+              href="https://www.linkedin.com/in/jingyasa-priyadarsini-rout/"
               target={"_blank"}
               className="w-6 mx-3"
               whileHover={{ y: -2 }}
@@ -728,7 +728,7 @@ const NavBar = () => {
                 {/* Social Icons */}
                 <div className="flex items-center justify-center space-x-4 mb-4">
                   <motion.a
-                    href="https://twitter.com"
+                    href="https://x.com/JigyanshaRout"
                     target="_blank"
                     className="p-3 bg-white dark:bg-gray-900 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 hover:shadow-xl transition-all duration-300"
                     whileHover={{ scale: 1.05, y: -2 }}
@@ -746,7 +746,7 @@ const NavBar = () => {
                     <GithubIcon className="w-5 h-5" />
                   </motion.a>
                   <motion.a
-                    href="https://linkedin.com/in/jingyasha-rout"
+                    href="https://www.linkedin.com/in/jingyasa-priyadarsini-rout/"
                     target="_blank"
                     className="p-3 bg-white dark:bg-gray-900 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 hover:shadow-xl transition-all duration-300"
                     whileHover={{ scale: 1.05, y: -2 }}

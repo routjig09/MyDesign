@@ -15,30 +15,71 @@ const LoadingScreen = ({ isLoading, onComplete }) => {
     "Welcome!"
   ];
 
-  useEffect(() => {
-    if (isLoading) {
-      const interval = setInterval(() => {
-        setProgress((prev) => {
-          const newProgress = prev + Math.random() * 8 + 4;
+  // useEffect(() => {
+  //   if (isLoading) {
+  //     const interval = setInterval(() => {
+  //       setProgress((prev) => {
+  //         const newProgress = prev + Math.random() * 8 + 4;
           
-          // Update loading step based on progress
-          if (newProgress > 20 && loadingStep < 1) setLoadingStep(1);
-          if (newProgress > 45 && loadingStep < 2) setLoadingStep(2);
-          if (newProgress > 70 && loadingStep < 3) setLoadingStep(3);
-          if (newProgress > 90 && loadingStep < 4) setLoadingStep(4);
+  //         // Update loading step based on progress
+  //         if (newProgress > 20 && loadingStep < 1) setLoadingStep(1);
+  //         if (newProgress > 45 && loadingStep < 2) setLoadingStep(2);
+  //         if (newProgress > 70 && loadingStep < 3) setLoadingStep(3);
+  //         if (newProgress > 90 && loadingStep < 4) setLoadingStep(4);
           
-          if (newProgress >= 100) {
-            clearInterval(interval);
-            setTimeout(() => onComplete(), 800);
-            return 100;
-          }
-          return newProgress;
-        });
-      }, 120);
+  //         if (newProgress >= 100) {
+  //           clearInterval(interval);
+  //           setTimeout(() => onComplete(), 800);
+  //           return 100;
+  //         }
+  //         return newProgress;
+  //       });
+  //     }, 120);
 
-      return () => clearInterval(interval);
-    }
-  }, [isLoading, onComplete, loadingStep]);
+  //     return () => clearInterval(interval);
+  //   }
+  // }, [isLoading, onComplete, loadingStep]);
+
+  useEffect(() => {
+  if (!isLoading) return;
+
+  const interval = setInterval(() => {
+    setProgress((prev) => {
+      const newProgress = Math.min(
+        prev + Math.random() * 8 + 4,
+        100
+      );
+
+      if (newProgress >= 100) {
+        clearInterval(interval);
+
+        setTimeout(() => {
+          onComplete();
+        }, 800);
+
+        return 100;
+      }
+
+      return newProgress;
+    });
+  }, 120);
+
+  return () => clearInterval(interval);
+}, [isLoading, onComplete]);
+
+useEffect(() => {
+  if (progress > 90) {
+    setLoadingStep(4);
+  } else if (progress > 70) {
+    setLoadingStep(3);
+  } else if (progress > 45) {
+    setLoadingStep(2);
+  } else if (progress > 20) {
+    setLoadingStep(1);
+  } else {
+    setLoadingStep(0);
+  }
+}, [progress]);
 
   if (!isLoading) return null;
 
@@ -90,7 +131,7 @@ const LoadingScreen = ({ isLoading, onComplete }) => {
       </div>
 
       {/* Floating Geometric Shapes */}
-      <div className="absolute inset-0">
+      {/* <div className="absolute inset-0">
         {[...Array(8)].map((_, i) => (
           <motion.div
             key={i}
@@ -118,7 +159,134 @@ const LoadingScreen = ({ isLoading, onComplete }) => {
             }}
           />
         ))}
-      </div>
+      </div> */}
+      {/* Floating Geometric Shapes */}
+<div className="absolute inset-0">
+  {[
+    {
+      width: 45,
+      height: 55,
+      left: 10,
+      top: 20,
+      moveX: 80,
+      moveY: -50,
+      scale: 1.1,
+      duration: 9,
+      delay: 0,
+    },
+    {
+      width: 60,
+      height: 40,
+      left: 25,
+      top: 70,
+      moveX: -60,
+      moveY: 70,
+      scale: 0.9,
+      duration: 10,
+      delay: 1,
+    },
+    {
+      width: 35,
+      height: 65,
+      left: 50,
+      top: 15,
+      moveX: 100,
+      moveY: 50,
+      scale: 1.2,
+      duration: 8,
+      delay: 2,
+    },
+    {
+      width: 55,
+      height: 50,
+      left: 75,
+      top: 40,
+      moveX: -80,
+      moveY: -60,
+      scale: 0.85,
+      duration: 11,
+      delay: 1.5,
+    },
+    {
+      width: 40,
+      height: 40,
+      left: 85,
+      top: 75,
+      moveX: -50,
+      moveY: 80,
+      scale: 1.1,
+      duration: 9,
+      delay: 2.5,
+    },
+    {
+      width: 50,
+      height: 60,
+      left: 15,
+      top: 50,
+      moveX: 70,
+      moveY: -80,
+      scale: 0.9,
+      duration: 12,
+      delay: 3,
+    },
+    {
+      width: 65,
+      height: 35,
+      left: 60,
+      top: 80,
+      moveX: -90,
+      moveY: -40,
+      scale: 1.15,
+      duration: 10,
+      delay: 1,
+    },
+    {
+      width: 45,
+      height: 45,
+      left: 40,
+      top: 35,
+      moveX: 60,
+      moveY: 60,
+      scale: 0.95,
+      duration: 8,
+      delay: 2,
+    },
+  ].map((shape, i) => (
+    <motion.div
+      key={i}
+      className={`absolute ${
+        i % 2 === 0
+          ? "bg-primary/10"
+          : "bg-primaryDark/10"
+      } ${
+        i % 3 === 0
+          ? "rounded-full"
+          : i % 3 === 1
+          ? "rounded-lg"
+          : "rounded-none rotate-45"
+      }`}
+      style={{
+        width: `${shape.width}px`,
+        height: `${shape.height}px`,
+        left: `${shape.left}%`,
+        top: `${shape.top}%`,
+      }}
+      animate={{
+        x: [0, shape.moveX],
+        y: [0, shape.moveY],
+        rotate: [0, 360],
+        scale: [1, shape.scale, 1],
+        opacity: [0.1, 0.3, 0.1],
+      }}
+      transition={{
+        duration: shape.duration,
+        repeat: Infinity,
+        delay: shape.delay,
+        ease: "easeInOut",
+      }}
+    />
+  ))}
+</div>
 
       {/* Main Content Container */}
       <div className="relative z-10 flex items-center justify-center min-h-screen p-8">

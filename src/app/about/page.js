@@ -145,7 +145,7 @@ const About = () => {
                     transition={{ duration: 0.8 }}
                     viewport={{ once: true }}
                   >
-                    Hi, I'm <span className="text-primary dark:text-primaryDark">Jingyasa!</span>
+                    Hi, I'm <span className="text-primary dark:text-primaryDark">Jingyasha!</span>
                   </motion.h1>
                   <motion.p 
                     className="text-xl text-gray-600 dark:text-gray-300 font-medium mb-6"
@@ -154,7 +154,7 @@ const About = () => {
                     transition={{ duration: 0.8, delay: 0.1 }}
                     viewport={{ once: true }}
                   >
-                    Full-Stack Developer & UI/UX Designer
+                    Java Full-Stack Developer & Software Engineer
                   </motion.p>
                 </div>
 
@@ -165,9 +165,12 @@ const About = () => {
                   transition={{ duration: 0.8, delay: 0.2 }}
                   viewport={{ once: true }}
                 >
-                  Passionate about creating innovative web applications that solve real-world problems. 
-                  I specialize in React.js, Node.js, and modern web technologies, always striving to 
-                  deliver exceptional user experiences.
+                  I’m a Full-Stack Developer, Java Developer, Software Engineer, and UI/UX Designer passionate about building modern, scalable, and user-focused applications. My journey spans Java, Spring Boot, React.js, Next.js, JavaScript, SQL, and REST APIs, combining strong backend development with responsive frontend design.
+
+I enjoy solving real-world problems, designing intuitive user experiences, and turning ideas into reliable software. I’m continuously improving my skills in DSA, System Design, AI/ML, and modern web technologies while building meaningful projects and growing as a software engineer.
+
+
+                  
                 </motion.p>
 
                 <motion.div 
@@ -184,13 +187,26 @@ const About = () => {
                     Let's Connect 
                     <span className="ml-2 group-hover:translate-x-1 transition-transform duration-300 inline-block">→</span>
                   </Link>
-                  <Link
+                  {/* <Link
                     href="/jingyasa_resume.pdf"
                     target="_blank"
                     className="border-2 border-gray-300 dark:border-gray-600 hover:border-primary dark:hover:border-primaryDark text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-primaryDark px-6 py-3 rounded-xl font-semibold transition-all duration-300 hover:scale-105"
                   >
                     Download Resume
-                  </Link>
+                  </Link> */}
+
+                  <a
+  href="/jingyasha_resume.pdf"
+  target="_blank"
+  rel="noopener noreferrer"
+  download="jingyasha_resume.pdf"
+  className="inline-flex items-center justify-center px-6 py-3 rounded-xl border-2 border-gray-600 bg-gray-800/50 text-white font-semibold hover:border-primary hover:bg-primary/10 transition-all duration-300"
+>
+  <span>Download Resume</span>
+</a>
+
+
+ 
                 </motion.div>
               </div>
             </FloatingCard>

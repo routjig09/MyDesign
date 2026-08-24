@@ -236,7 +236,7 @@ export default function Home() {
             {/* Main Heading */}
             <FloatingElement delay={0.4}>
               <h1 className={`${isMobile ? 'text-4xl' : 'text-6xl lg:text-7xl'} font-bold leading-tight`}>
-                <span className="text-gray-900 dark:text-white">Jingyasa</span>
+                <span className="text-gray-900 dark:text-white">Jingyasha</span>
                 <br />
                 <span className="bg-gradient-to-r from-primary via-purple-500 to-primaryDark bg-clip-text text-transparent">
                   Priyadarsini Rout
@@ -252,7 +252,7 @@ export default function Home() {
                   whileHover={{ scale: 1.05 }}
                   transition={{ type: "spring", stiffness: 400 }}
                 >
-                  Full-Stack Developer
+                  Java Full-Stack Developer
                 </motion.span>
                 {!isMobile && <span className="text-gray-400 dark:text-gray-500">•</span>}
                 <motion.span
@@ -260,7 +260,7 @@ export default function Home() {
                   whileHover={{ scale: 1.05 }}
                   transition={{ type: "spring", stiffness: 400 }}
                 >
-                  UI/UX Designer
+                  Software Engineer
                 </motion.span>
               </div>
             </FloatingElement>
@@ -268,10 +268,15 @@ export default function Home() {
             {/* Description */}
             <FloatingElement delay={0.8}>
               <p className={`${isMobile ? 'text-base' : 'text-lg'} text-gray-600 dark:text-gray-400 leading-relaxed ${isMobile ? 'max-w-sm mx-auto' : 'max-w-xl'}`}>
-                I craft <span className="text-primary dark:text-primaryDark font-semibold">innovative web applications</span> that 
+                {/* I craft <span className="text-primary dark:text-primaryDark font-semibold">innovative web applications</span> that 
                 solve real-world problems. Passionate about creating seamless user experiences with 
                 modern technologies like <span className="font-semibold">React.js</span>, <span className="font-semibold">Node.js</span>, 
-                and <span className="font-semibold">AI/ML</span>.
+                and <span className="font-semibold">AI/ML</span>. */}
+                I’m a <span className="text-primary dark:text-primaryDark font-semibold">Software Engineer</span> passionate about building 
+scalable, user-focused applications with <span className="font-semibold">Java</span>, <span className="font-semibold">Spring Boot</span>, 
+<span className="font-semibold">React</span>, and modern web technologies. I enjoy solving 
+real-world problems through <span className="font-semibold">clean code</span>, thoughtful system design, and continuous learning.
+
               </p>
             </FloatingElement>
 
@@ -280,7 +285,7 @@ export default function Home() {
               <div className={`grid grid-cols-3 ${isMobile ? 'gap-4 py-6' : 'gap-8 py-8'}`}>
                 {[
                   { number: "10+", label: "Projects" },
-                  { number: "2+", label: "Years" },
+                  { number: "1+", label: "Years" },
                   { number: "100%", label: "Passion" }
                 ].map((stat, index) => (
                   <motion.div
@@ -327,15 +332,25 @@ export default function Home() {
                 </motion.div>
 
                 <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className={isMobile ? 'w-full' : ''}>
-                  <Link
-                    href="/Jigyansha_Rout_Resume.pdf"
+                  {/* <Link
+                    href="/jingyasha_resume.pdf"
                     target="_blank"
                     className={`group border-2 border-gray-300 dark:border-gray-600 hover:border-primary dark:hover:border-primaryDark text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-primaryDark ${isMobile ? 'px-6 py-4' : 'px-8 py-4'} rounded-2xl font-semibold ${isMobile ? 'text-base' : 'text-lg'} transition-all duration-300 flex items-center justify-center backdrop-blur-sm bg-white/50 dark:bg-gray-800/50 hover:bg-white dark:hover:bg-gray-800 ${isMobile ? 'w-full' : ''}`}
                     download
                   >
                     <span>Download Resume</span>
                     
-                  </Link>
+                  </Link> */}
+
+                  <a
+                    href="/jingyasha_resume.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    download="jingyasha_resume.pdf"
+                    className={`group border-2 border-gray-300 dark:border-gray-600 hover:border-primary dark:hover:border-primaryDark text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-primaryDark ${isMobile ? 'px-6 py-4' : 'px-8 py-4'} rounded-2xl font-semibold ${isMobile ? 'text-base' : 'text-lg'} transition-all duration-300 flex items-center justify-center backdrop-blur-sm bg-white/50 dark:bg-gray-800/50 hover:bg-white dark:hover:bg-gray-800 ${isMobile ? 'w-full' : ''}`}
+                    >
+                    <span>Download Resume</span>
+                  </a>
                 </motion.div>
               </div>
             </FloatingElement>

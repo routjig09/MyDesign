@@ -82,7 +82,7 @@ const Footer = () => {
                 textUnderlineOffset: '2px'
               }}
             >
-              Jingyasa
+              Jingyasha
             </Link>
           </div>
 

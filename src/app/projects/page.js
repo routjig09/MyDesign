@@ -211,9 +211,9 @@ const Projects = () => {
       title: "Finance Tracker Website",
       summary: "React.js + Node.js application to manage income and expenses with real-time updates. Built during PRASUNETHON Hackathon with a clean, responsive UI design.",
       image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80", // Finance/Money management
-      link: "https://github.com/routjig09/finance-tracker",
-      github: "https://github.com/routjig09/finance-tracker",
-      technologies: ["React.js", "Node.js", "MySQL", "Chart.js", "Responsive Design"],
+      link: "https://finance-track-app-sage.vercel.app/",
+      github: "https://github.com/routjig09/finance-track-App",
+      technologies: ["React.js", "Node.js", "MySQL", "Next.js", "Neon", "shadcn/ui"],
 
     },
     {
@@ -232,11 +232,11 @@ const Projects = () => {
   const regularProjects = [
     {
       type: "Full-Stack Project",
-      title: "Employee-Manager Feedback System",
+      title: "My Recipe Finder",
       image: "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80", // Team/Business meeting
-      link: "#",
-      github: "https://github.com/routjig09/feedback-system",
-      technologies: ["React.js", "Python", "MySQL", "Flask", "JWT Auth"],
+      link: "https://my-recipe-finder-4bq8.vercel.app/",
+      github: "https://github.com/routjig09/MyRecipeFinder",
+      technologies: ["React.js 18", "PostCSS + Autoprefixer", "React DOM", "REST API", "JavaScript (ES6+)", ""],
       achievement: "Role-based dashboards"
     },
     {
@@ -244,8 +244,8 @@ const Projects = () => {
       title: "AICTE Plasmid Portal Enhancement",
       image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80", // Analytics/Dashboard
       link: "#",
-      github: "https://github.com/routjig09",
-      technologies: ["Java", "MySQL", "UI/UX Design", "Form Validation"],
+      github: "https://github.com/routjig09?tab=repositories",
+      technologies: ["Java", "MySQL", "SpringBoot", "REST APIs", "postman","Restful APIs"],
       achievement: "40% Usability Boost"
     },
     {
