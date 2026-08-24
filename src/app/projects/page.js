@@ -240,10 +240,10 @@ const Projects = () => {
       achievement: "Role-based dashboards"
     },
     {
-      type: "Internship Project",
-      title: "AICTE Plasmid Portal Enhancement",
+      type: "Internship Program",
+      title: "Walmart Software Engineering Simulation",
       image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80", // Analytics/Dashboard
-      link: "#",
+      link: "https://www.theforage.com/simulations/walmart/software-engineering-fceb/completed",
       github: "https://github.com/routjig09?tab=repositories",
       technologies: ["Java", "MySQL", "SpringBoot", "REST APIs", "postman","Restful APIs"],
       achievement: "40% Usability Boost"
@@ -257,10 +257,10 @@ const Projects = () => {
       technologies: ["Next.js", "Tailwind CSS", "Framer Motion", "React.js"]
     },
     {
-      type: "Internship Project",
+      type: "Internship Program",
       title: "Accenture Virtual Project",
       image: "https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80", // Business/Corporate
-      link: "#",
+      link: "https://www.theforage.com/simulations/accenture-nordics/software-engineering-igje/completed",
       github: "https://github.com/routjig09",
       technologies: ["JavaScript", "React.js", "Responsive Design", "REST APIs"]
     }
@@ -324,7 +324,7 @@ const Projects = () => {
             { number: "6+", label: "Projects Completed" },
             { number: "80%", label: "Efficiency Improvement" },
             { number: "40%", label: "UI Enhancement" },
-            { number: "2+", label: "Years Experience" }
+            { number: "1+", label: "Years Experience" }
           ].map((stat, index) => (
             <div
               key={stat.label}
