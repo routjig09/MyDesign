@@ -1,6 +1,7 @@
 "use client";
 import AnimatedText from "../../components/AnimatedText";
 import Layout from "../../components/Layout";
+import StayUpdated from "../../components/StayUpdated";
 import React, { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -178,7 +179,7 @@ const Articles = () => {
       title: "Build A Custom Pagination Component In ReactJS From Scratch",
       time: "9 min read",
       summary: "Learn how to build a custom pagination component in ReactJS from scratch. Follow this step-by-step guide to integrate Pagination component in your ReactJS project with advanced features like dynamic page numbers and custom styling.",
-      link: "/",
+      link: "https://devdreaming.com/blogs/create-pagination-component-reactjs",
       category: "React"
     },
     {
@@ -186,7 +187,7 @@ const Articles = () => {
       title: "Creating Stunning Loading Screens In React",
       time: "10 min read",
       summary: "Learn how to create stunning loading screens in React with step-by-step guide. Improve the user experience by adding custom loaders, skeleton screens, and smooth transitions to your React applications.",
-      link: "/",
+      link: "https://devdreaming.com/blogs/create-3-different-types-of-loading-screens-in-react",
       category: "UI/UX"
     }
   ];
@@ -196,56 +197,56 @@ const Articles = () => {
       title: "Form Validation In ReactJS: Build A Reusable Custom Hook For Inputs And Error Handling",
       img: "https://images.unsplash.com/photo-1555099962-4199c345e5dd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
       date: "March 22, 2023",
-      link: "/",
+      link: "https://devdreaming.com/blogs/react-form-validation-custom-hook",
       summary: "Master form validation in React by building reusable custom hooks that handle complex input validation and error states efficiently."
     },
     {
       title: "Silky Smooth Scrolling In ReactJS: A Step-By-Step Guide For React Developers",
       img: "https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
       date: "March 15, 2023",
-      link: "/",
+      link: "https://medium.com/@davidarmah2022/silky-smooth-scrolling-in-reactjs-a-step-by-step-guide-for-react-developers-7dcce944cc89",
       summary: "Implement butter-smooth scrolling animations in your React applications using modern techniques and performance optimizations."
     },
     {
       title: "Creating An Efficient Modal Component In React Using Hooks And Portals",
       img: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
       date: "March 8, 2023",
-      link: "/",
+      link: "https://medium.com/@davidarmah2022/creating-an-efficient-modal-component-in-react-using-hooks-and-portals-f16b9ab44bf7",
       summary: "Build flexible and accessible modal components using React Portals and modern hooks for better user experience."
     },
     {
       title: "Build A Fabulous Todo List App With React, Redux And Framer-Motion",
       img: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
       date: "March 1, 2023",
-      link: "/",
+      link: "https://medium.com/@davidarmah2022/building-a-fabulous-todo-list-app-with-react-redux-and-framer-motion-a82c900dfc27",
       summary: "Create an interactive todo application combining React's power with Redux state management and Framer Motion animations."
     },
     {
       title: "Redux Simplified: A Beginner's Guide For Web Developers",
       img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
       date: "February 22, 2023",
-      link: "/",
+      link: "https://medium.com/@davidarmah2022/redux-simplified-a-beginners-guide-for-web-developers-e31607e3d4ba",
       summary: "Understand Redux fundamentals with practical examples and learn when and how to implement it in your React projects."
     },
     {
       title: "What Is Higher Order Component (HOC) In React?",
       img: "https://images.unsplash.com/photo-1555949963-aa79dcee981c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
       date: "February 15, 2023",
-      link: "/",
+      link: "https://www.geeksforgeeks.org/reactjs/react-js-higher-order-components/",
       summary: "Deep dive into Higher Order Components, learn their patterns, use cases, and how to create reusable logic in React."
     },
     {
       title: "JavaScript ES6+ Features Every Developer Should Know",
       img: "https://images.unsplash.com/photo-1579468118864-1b9ea3c0db4a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
       date: "February 8, 2023",
-      link: "/",
+      link: "https://medium.com/@HoverHacks/15-javascript-es6-features-explained-a409e98e990b",
       summary: "Explore modern JavaScript features including arrow functions, destructuring, async/await, and more advanced concepts."
     },
     {
       title: "CSS Grid vs Flexbox: When To Use Which Layout Method",
       img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
       date: "February 1, 2023",
-      link: "/",
+      link: "https://webdesign.tutsplus.com/flexbox-vs-css-grid-which-should-you-use--cms-30184a",
       summary: "Learn the differences between CSS Grid and Flexbox, and discover when to use each layout method for optimal results."
     }
   ];
@@ -310,7 +311,7 @@ const Articles = () => {
         </div>
 
         {/* Newsletter Signup */}
-        <motion.div
+        {/* <motion.div
           className="mt-20 text-center py-16 px-8 bg-gradient-to-r from-primary/10 to-purple-500/10 dark:from-primaryDark/10 dark:to-cyan-400/10 rounded-3xl border border-primary/20 dark:border-primaryDark/20"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -333,7 +334,8 @@ const Articles = () => {
               Subscribe
             </button>
           </div>
-        </motion.div>
+        </motion.div> */}
+        <StayUpdated />
       </Layout>
     </main>
   );

@@ -13,7 +13,8 @@
     "next": "^15.5.21",
     "next-transition-router": "^0.2.11",
     "react": "19.1.0",
-    "react-dom": "19.1.0"
+    "react-dom": "19.1.0",
+    "resend": "^6.22.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
